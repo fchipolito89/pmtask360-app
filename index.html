@@ -77,11 +77,21 @@ button{cursor:pointer}
 .save-state .dot{width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:5px;flex:none}
 .save-state.dirty .dot{background:var(--amber)}
 .save-state.erro .dot{background:var(--red,#d33)}
+.cfg-btn{display:none;position:relative;align-items:center;gap:8px;background:none;border:1px solid var(--line);border-radius:9px;padding:7px 10px;color:var(--muted);font:inherit;font-size:13px;cursor:pointer}
+.cfg-btn:hover{color:var(--ink);background:var(--panel2)}
+.cfg-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cfg-dot{position:absolute;top:4px;left:22px;width:8px;height:8px;border-radius:50%;background:var(--green)}
+.cfg-btn.pend .cfg-dot{background:var(--amber)}.cfg-btn.erro .cfg-dot{background:var(--red)}
+.app.nuvem-on .cfg-btn{display:flex}
+.app.nuvem-on .side-foot>:not(.cfg-btn):not(input){display:none}
+.app.mini .cfg-btn .lbl{display:none}
+.cfg-linha{display:flex;gap:8px}.cfg-linha .btn{flex:1}
+.cfg-st{font-size:13px}
 .nuvem-btn{width:100%;justify-content:center;gap:6px;margin-top:6px}
 .nuvem-btn.on{border-color:var(--green);color:var(--green)}
 .app.mini .nuvem-btn .lbl{display:none}
-#nuvem-tela{position:fixed;inset:0;z-index:900;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
-#nuvem-tela[hidden]{display:none}
+#nuvem-tela,.nv-overlay{position:fixed;inset:0;z-index:900;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#nuvem-tela[hidden],.nv-overlay[hidden]{display:none}
 .nv-card{background:var(--panel);color:var(--ink);border-radius:14px;max-width:440px;width:100%;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
 .nv-card h1{font-size:19px;margin:0}
 .nv-card p{margin:0;font-size:13px}
@@ -470,6 +480,11 @@ h1 .tag-privado{font-size:12px;vertical-align:4px}
   .nav{flex-direction:row;overflow-x:auto}
   .nav a{gap:6px;white-space:nowrap}
   .side-foot{margin-top:10px;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .side{position:relative!important}
+  .app.nuvem-on .side-foot{margin:0;padding:0}
+  .app.nuvem-on .cfg-btn{position:absolute;top:12px;right:12px;border:0;padding:8px}
+  .app.nuvem-on .cfg-btn .lbl{display:none}
+  .cfg-btn svg{width:22px;height:22px}
   .help{display:none}
   main{padding:18px 16px 50px}
   .acao{grid-template-columns:22px minmax(0,1fr);row-gap:6px}
@@ -596,6 +611,7 @@ h1 .tag-privado{font-size:12px;vertical-align:4px}
       <a href="#relatorio" data-v="relatorio" title="Relatório de status"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lbl">Relatório de status</span><span class="count"></span></a>
     </nav>
     <div class="side-foot">
+      <button class="cfg-btn" data-act="config" id="cfg-btn" title="Configurações e sincronização" aria-label="Configurações"><span class="cfg-dot"></span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="lbl">Configurações</span></button>
       <button class="btn primary save-btn" data-act="salvar" title="Baixar uma versão nova do arquivo, com dia e horário no nome (Ctrl+S)"><svg viewBox="0 0 24 24"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg><span class="lbl">Salvar</span></button>
       <div class="save-state" id="save-state"><span class="dot"></span><span id="save-txt"></span></div>
       <div class="side-tools">
@@ -613,8 +629,8 @@ h1 .tag-privado{font-size:12px;vertical-align:4px}
         <p><b>🎤 Por voz</b>: o botão redondo no canto cria uma ação falando (projeto, o que fazer, quem e quando). Você confere no formulário antes de gravar.</p>
         <p><b>Nuvem</b>: conectado à nuvem, os dados ficam no seu repositório privado do GitHub e sincronizam sozinhos (15 s após cada alteração) entre todos os aparelhos. Abra pelo link do PMTask360 no celular ou notebook e informe o token uma vez em cada aparelho.</p>
       </details>
-      <div class="versao" title="PMTask360 · Gestão de Projetos&#10;Versão 1.13 de 27/11/2026&#10;🎤 Nova ação por voz, interpretada pelo Claude (ou por regras simples), com conferência antes de gravar&#10;v1.12: Nuvem: os mesmos dados no celular, notebook e outros aparelhos (GitHub)&#10;v1.11: Versão do dia baixada automaticamente (1x por dia, se houver alteração)&#10;v1.10: Volta ao arquivo único: dados guardados sozinhos no navegador; Salvar baixa uma versão nova com dia e horário no nome&#10;v1.7: Roadmap ocupa a largura da tela; salvamento automático a cada 5 min; ID antes do nome do projeto; linha de ação não quebra com texto longo&#10;v1.6: ID, início, término, GP, PO, LT, patrocinador e % concluído lidos do cronograma; novo campo GP&#10;v1.5: Objetivo do projeto lido do cronograma (.pmv.json), com preenchimento manual para projetos sem arquivo&#10;v1.4.5: Menu recolhido: logo e botão centralizados&#10;v1.4.4: Campo Cronograma retirado da edição do projeto (o cronograma é vinculado na página do projeto)&#10;v1.4.3: Coluna Responsável no Gantt da semana&#10;v1.4.2: Gantt da semana sem as atividades concluídas; logo menor e centralizado&#10;v1.4.1: correção: vincular o cronograma não funcionava com o arquivo aberto do disco&#10;v1.4: logo do PMTask360; botão verde ao vincular o cronograma e botão Carregar dados&#10;v1.3: Gantt da semana na página do projeto, lido do cronograma (.pmv.json do PMView360) e atualizado na primeira abertura do dia&#10;v1.2: o sistema passa a se chamar PMTask360 (arquivo PMTask360.html)&#10;v1.1: projeto Público/Privado (privado fica fora do Relatório de status, mas aparece no roadmap) e filtro Públicos/Privados&#10;&#10;Inclui: Cobrar hoje, Projetos (Gantt e lista), Ações com comentários e flag crítica,&#10;Anotações, Pessoas, Relatório de status, cobrança pelo Teams e importação de reunião.">
-        <span class="lbl">PMTask360</span><b>v1.13</b><span class="lbl">27/11/2026</span>
+      <div class="versao" title="PMTask360 · Gestão de Projetos&#10;Versão 1.14 de 28/11/2026&#10;Nuvem conectada: sincronização, backup e desconectar ficam em ⚙ Configurações&#10;v1.13: 🎤 Nova ação por voz, interpretada pelo Claude (ou por regras simples), com conferência antes de gravar&#10;v1.12: Nuvem: os mesmos dados no celular, notebook e outros aparelhos (GitHub)&#10;v1.11: Versão do dia baixada automaticamente (1x por dia, se houver alteração)&#10;v1.10: Volta ao arquivo único: dados guardados sozinhos no navegador; Salvar baixa uma versão nova com dia e horário no nome&#10;v1.7: Roadmap ocupa a largura da tela; salvamento automático a cada 5 min; ID antes do nome do projeto; linha de ação não quebra com texto longo&#10;v1.6: ID, início, término, GP, PO, LT, patrocinador e % concluído lidos do cronograma; novo campo GP&#10;v1.5: Objetivo do projeto lido do cronograma (.pmv.json), com preenchimento manual para projetos sem arquivo&#10;v1.4.5: Menu recolhido: logo e botão centralizados&#10;v1.4.4: Campo Cronograma retirado da edição do projeto (o cronograma é vinculado na página do projeto)&#10;v1.4.3: Coluna Responsável no Gantt da semana&#10;v1.4.2: Gantt da semana sem as atividades concluídas; logo menor e centralizado&#10;v1.4.1: correção: vincular o cronograma não funcionava com o arquivo aberto do disco&#10;v1.4: logo do PMTask360; botão verde ao vincular o cronograma e botão Carregar dados&#10;v1.3: Gantt da semana na página do projeto, lido do cronograma (.pmv.json do PMView360) e atualizado na primeira abertura do dia&#10;v1.2: o sistema passa a se chamar PMTask360 (arquivo PMTask360.html)&#10;v1.1: projeto Público/Privado (privado fica fora do Relatório de status, mas aparece no roadmap) e filtro Públicos/Privados&#10;&#10;Inclui: Cobrar hoje, Projetos (Gantt e lista), Ações com comentários e flag crítica,&#10;Anotações, Pessoas, Relatório de status, cobrança pelo Teams e importação de reunião.">
+        <span class="lbl">PMTask360</span><b>v1.14</b><span class="lbl">28/11/2026</span>
       </div>
     </div>
   </aside>
@@ -944,8 +960,44 @@ function mostrarTelaNuvem(erro) {
 }
 function mostrarCarregandoNuvem() { $('#main').innerHTML = '<div class="nv-carregando">☁ Carregando os dados da nuvem…</div>'; }
 function fecharTelaNuvem() { const el = $('#nuvem-tela'); if (el) el.hidden = true; }
+function preencherConfig() {
+  const el = $('#cfg-tela'); if (!el) return;
+  const hora = ultimaSync ? ultimaSync.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
+  const st = nuvemErro ? `⚠ Sem sincronizar: ${nuvemErro}. As alterações estão guardadas neste aparelho.` : nuvemGravando ? 'Sincronizando com a nuvem…' : dirty ? 'Alterações a sincronizar…' : `Sincronizado${hora ? ' às ' + hora : ''}.`;
+  el.querySelector('.cfg-st').textContent = st;
+  el.querySelector('.cfg-st').classList.toggle('nv-erro', !!nuvemErro);
+}
+function abrirConfig() {
+  let el = $('#cfg-tela');
+  if (!el) { el = document.createElement('div'); el.id = 'cfg-tela'; el.className = 'nv-overlay'; document.body.appendChild(el); }
+  const ver = ($('.versao b') || {}).textContent || '';
+  el.innerHTML = `<div class="nv-card" role="dialog" aria-modal="true">
+    <h1>⚙ Configurações</h1>
+    <div><b>☁ Nuvem</b> <span class="muted">· ${esc(nuvem ? nuvem.repo : '')}</span></div>
+    <p class="cfg-st"></p>
+    <button type="button" class="btn primary" id="cfg-sync">Sincronizar agora</button>
+    <div class="cfg-linha"><button type="button" class="btn" data-act="exportar">Exportar backup (JSON)</button><button type="button" class="btn" data-act="importar">Importar backup</button></div>
+    <button type="button" class="btn" id="cfg-desc">Desconectar este aparelho</button>
+    <button type="button" class="btn" id="cfg-fechar">Fechar</button>
+    <p class="muted" style="text-align:center">PMTask360 ${esc(ver)} · os dados sincronizam sozinhos 15 s após cada alteração</p>
+  </div>`;
+  el.hidden = false; preencherConfig();
+  const fechar = () => { el.hidden = true; };
+  el.onclick = e => { if (e.target === el) fechar(); };
+  $('#cfg-fechar').onclick = fechar;
+  $('#cfg-sync').onclick = () => gravarNuvem(true).then(ok => { if (!ok && !dirty && !nuvemErro) conferirNuvem(); });
+  $('#cfg-desc').onclick = () => { fechar(); desconectarNuvem(); };
+}
+function desconectarNuvem() {
+  confirmar('Desconectar este aparelho da nuvem? O token é apagado daqui; os dados continuam na nuvem e nos outros aparelhos.', 'Desconectar este aparelho').then(sim => {
+    if (!sim) return;
+    try { localStorage.removeItem(NUVEM_KEY); localStorage.removeItem(NUVEM_BASE); } catch (e) { }
+    location.reload();
+  });
+}
 function painelNuvem() {
   if (!nuvem) { mostrarTelaNuvem(); return; }
+  abrirConfig(); return;
   confirmar(`Conectado à nuvem: ${nuvem.repo} (${nuvem.caminho}).\n${ultimaSync ? 'Última sincronização: ' + ultimaSync.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + '.' : ''}${nuvemErro ? '\nProblema: ' + nuvemErro + '.' : ''}\n\nDesconectar este aparelho? O token é apagado daqui; os dados continuam na nuvem.`, 'Desconectar este aparelho').then(sim => {
     if (!sim) return;
     try { localStorage.removeItem(NUVEM_KEY); localStorage.removeItem(NUVEM_BASE); } catch (e) { }
@@ -3277,6 +3329,9 @@ function atualizarEstado() {
   $('#c-anotacoes').textContent = db.anotacoes.length;
   $('#c-pessoas').textContent = db.pessoas.length;
   $('#save-state').classList.toggle('dirty', dirty);
+  $('.app').classList.toggle('nuvem-on', !!nuvem);
+  const cb = $('#cfg-btn'); if (cb) { cb.classList.toggle('erro', !!nuvemErro); cb.classList.toggle('pend', !nuvemErro && (dirty || nuvemGravando)); }
+  if ($('#cfg-tela') && !$('#cfg-tela').hidden) preencherConfig();
   if (nuvem) {
     const hora = ultimaSync ? ultimaSync.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
     $('#save-state').classList.toggle('erro', !!nuvemErro);
@@ -3334,6 +3389,7 @@ document.addEventListener('click', e => {
   switch (act) {
     case 'salvar': salvarArquivo(); break;
     case 'nuvem': painelNuvem(); break;
+    case 'config': abrirConfig(); break;
     case 'voz': abrirVoz(); break;
     case 'nuvem-cancelar': fecharTelaNuvem(); break;
     case 'exportar': baixar(JSON.stringify(db, null, 2), 'pmtask360-backup-' + hoje() + '.json', 'application/json'); toast('Backup exportado'); break;
