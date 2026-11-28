@@ -111,6 +111,20 @@ html.escuro{.brand-logo{background:#fff;padding:6px 8px}}
 .voz-st{text-align:center;font-size:13px}
 .voz-card textarea{font:inherit;padding:9px 10px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;resize:vertical}
 .voz-conf{background:var(--accent-weak);border:1px solid var(--accent);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.5}
+.radar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-bottom:22px}
+.radar-card{display:flex;align-items:center;gap:10px;padding:10px 12px;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.radar-card .rc-av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--accent-weak);color:var(--accent)}
+.radar-card.tem-late .rc-av{background:var(--red-weak);color:var(--red)}
+.radar-card .rc-tx{display:flex;flex-direction:column;min-width:0;flex:1}
+.radar-card .rc-tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.radar-card .rc-tx .muted{font-size:12px}
+.radar-card:hover{border-color:var(--accent)}
+.papeis{display:flex;flex-wrap:wrap;gap:6px;padding:4px 16px 14px}
+.acomp-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:0 0 10px;font-size:13px}
+.tabela.acomp tr.acomp-sem td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+.tabela.acomp tr.acomp-atencao td:first-child{box-shadow:inset 3px 0 0 var(--amber)}
+.ult-inter{font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.ult-inter b{color:var(--ink)}
 .nv-carregando{padding:60px 20px;text-align:center;color:var(--muted);font-size:15px}
 .side-tools{display:flex;gap:6px}
 .side-tools button{flex:1}
@@ -742,8 +756,8 @@ main.entra>*:nth-child(2){animation-delay:.04s}main.entra>*:nth-child(3){animati
         <p><b>🎤 Por voz</b>: o botão redondo no canto cria uma ação falando (projeto, o que fazer, quem e quando). Você confere no formulário antes de gravar.</p>
         <p><b>Nuvem</b>: conectado à nuvem, os dados ficam no seu repositório privado do GitHub e sincronizam sozinhos (15 s após cada alteração) entre todos os aparelhos. Abra pelo link do PMTask360 no celular ou notebook e informe o token uma vez em cada aparelho.</p>
       </details>
-      <div class="versao" title="PMTask360 · Gestão de Projetos&#10;Versão 1.15 de 28/11/2026&#10;Novo visual (tema escuro com vidro e brilho, menu com pílula deslizante) e abertura animada&#10;v1.14: Nuvem conectada: sincronização, backup e desconectar ficam em ⚙ Configurações&#10;v1.13: 🎤 Nova ação por voz, interpretada pelo Claude (ou por regras simples), com conferência antes de gravar&#10;v1.12: Nuvem: os mesmos dados no celular, notebook e outros aparelhos (GitHub)&#10;v1.11: Versão do dia baixada automaticamente (1x por dia, se houver alteração)&#10;v1.10: Volta ao arquivo único: dados guardados sozinhos no navegador; Salvar baixa uma versão nova com dia e horário no nome&#10;v1.7: Roadmap ocupa a largura da tela; salvamento automático a cada 5 min; ID antes do nome do projeto; linha de ação não quebra com texto longo&#10;v1.6: ID, início, término, GP, PO, LT, patrocinador e % concluído lidos do cronograma; novo campo GP&#10;v1.5: Objetivo do projeto lido do cronograma (.pmv.json), com preenchimento manual para projetos sem arquivo&#10;v1.4.5: Menu recolhido: logo e botão centralizados&#10;v1.4.4: Campo Cronograma retirado da edição do projeto (o cronograma é vinculado na página do projeto)&#10;v1.4.3: Coluna Responsável no Gantt da semana&#10;v1.4.2: Gantt da semana sem as atividades concluídas; logo menor e centralizado&#10;v1.4.1: correção: vincular o cronograma não funcionava com o arquivo aberto do disco&#10;v1.4: logo do PMTask360; botão verde ao vincular o cronograma e botão Carregar dados&#10;v1.3: Gantt da semana na página do projeto, lido do cronograma (.pmv.json do PMView360) e atualizado na primeira abertura do dia&#10;v1.2: o sistema passa a se chamar PMTask360 (arquivo PMTask360.html)&#10;v1.1: projeto Público/Privado (privado fica fora do Relatório de status, mas aparece no roadmap) e filtro Públicos/Privados&#10;&#10;Inclui: Cobrar hoje, Projetos (Gantt e lista), Ações com comentários e flag crítica,&#10;Anotações, Pessoas, Relatório de status, cobrança pelo Teams e importação de reunião.">
-        <span class="lbl">PMTask360</span><b>v1.15</b><span class="lbl">28/11/2026</span>
+      <div class="versao" title="PMTask360 · Gestão de Projetos&#10;Versão 1.16 de 28/11/2026&#10;Radar de pessoas (pendências por pessoa em todos os projetos) e detector de projetos esquecidos&#10;v1.15: Novo visual (tema escuro com vidro e brilho, menu com pílula deslizante) e abertura animada&#10;v1.14: Nuvem conectada: sincronização, backup e desconectar ficam em ⚙ Configurações&#10;v1.13: 🎤 Nova ação por voz, interpretada pelo Claude (ou por regras simples), com conferência antes de gravar&#10;v1.12: Nuvem: os mesmos dados no celular, notebook e outros aparelhos (GitHub)&#10;v1.11: Versão do dia baixada automaticamente (1x por dia, se houver alteração)&#10;v1.10: Volta ao arquivo único: dados guardados sozinhos no navegador; Salvar baixa uma versão nova com dia e horário no nome&#10;v1.7: Roadmap ocupa a largura da tela; salvamento automático a cada 5 min; ID antes do nome do projeto; linha de ação não quebra com texto longo&#10;v1.6: ID, início, término, GP, PO, LT, patrocinador e % concluído lidos do cronograma; novo campo GP&#10;v1.5: Objetivo do projeto lido do cronograma (.pmv.json), com preenchimento manual para projetos sem arquivo&#10;v1.4.5: Menu recolhido: logo e botão centralizados&#10;v1.4.4: Campo Cronograma retirado da edição do projeto (o cronograma é vinculado na página do projeto)&#10;v1.4.3: Coluna Responsável no Gantt da semana&#10;v1.4.2: Gantt da semana sem as atividades concluídas; logo menor e centralizado&#10;v1.4.1: correção: vincular o cronograma não funcionava com o arquivo aberto do disco&#10;v1.4: logo do PMTask360; botão verde ao vincular o cronograma e botão Carregar dados&#10;v1.3: Gantt da semana na página do projeto, lido do cronograma (.pmv.json do PMView360) e atualizado na primeira abertura do dia&#10;v1.2: o sistema passa a se chamar PMTask360 (arquivo PMTask360.html)&#10;v1.1: projeto Público/Privado (privado fica fora do Relatório de status, mas aparece no roadmap) e filtro Públicos/Privados&#10;&#10;Inclui: Cobrar hoje, Projetos (Gantt e lista), Ações com comentários e flag crítica,&#10;Anotações, Pessoas, Relatório de status, cobrança pelo Teams e importação de reunião.">
+        <span class="lbl">PMTask360</span><b>v1.16</b><span class="lbl">28/11/2026</span>
       </div>
     </div>
   </aside>
@@ -1120,6 +1134,7 @@ function painelNuvem() {
 }
 
 function persistir() {
+  carimbarAlteracoes();
   numerarAcoes(db); // toda ação nova (formulário, recorrência, importação de reunião) ganha seu número aqui
   db.atualizadoEm = new Date().toISOString();
   try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { /* navegador sem armazenamento: segue só em memória */ }
@@ -1450,7 +1465,7 @@ function blocoAcoes(titulo, lista, vazio, extra = '', mostrarProjeto = true) {
 }
 
 const F = {
-  hojeResp: '', hojeCrit: '', acCrit: '', projVis: 'gantt', projGrupo: 'programa', projOrdem: 'saude', projDir: 'asc', projStatus: 'ativos', projSaude: '', projProg: '', projQ: '', projVisib: '', hojeVisib: '', acVisib: '',
+  hojeResp: '', hojeCrit: '', pesOrdem: '', acCrit: '', projVis: 'gantt', projGrupo: 'programa', projOrdem: 'saude', projDir: 'asc', projStatus: 'ativos', projSaude: '', projProg: '', projQ: '', projVisib: '', hojeVisib: '', acVisib: '',
   acStatus: 'abertas', acProj: '', acResp: '', acQ: '',
   notaProj: '', notaTipo: '', notaQ: '', verConcluidas: false,
   pesQ: '', relSemana: '', relProg: '', relStatus: 'ativos', relSaude: '', relAcoes: true, relNotas: true, relHist: false
@@ -1525,6 +1540,10 @@ telas.hoje = () => {
     <div class="bloco-titulo"><h2>${dot('Verde')} Projetos em verde</h2>
       <span class="muted">Ações vencidas e que vencem hoje dos demais projetos</span></div>
     ${verdes.length ? verdes.map(pid => grupoProjeto(projeto(pid), porProj[pid], false)).join('') : '<div class="card section empty">Nada vencido ou para hoje nos projetos em verde.</div>'}
+    ${(() => {
+      const esq = db.projetos.filter(p => ativo(p) && visibProjOk(p, F.hojeVisib) && ultimaInteracao(p).sit !== 'ok');
+      return esq.length ? `<div class="bloco-titulo"><h2>◎ Projetos esquecidos</h2><span class="muted">Projetos ativos sem interação há 8 dias ou mais</span><span class="grow"></span><button class="link-btn" data-act="ver-acomp">Ver todos →</button></div>${tabelaAcompanhamento(esq, true)}` : '';
+    })()}
     <div class="bloco-titulo"><h2>Próximos 7 dias</h2></div>
     ${blocoAcoes('Próximas cobranças', prox, 'Nada nos próximos 7 dias.')}
     ${semData.length ? blocoAcoes('Sem data de lembrete', semData, '') : ''}`;
@@ -1594,6 +1613,7 @@ telas.projetos = () => {
       <div class="seg" role="group" aria-label="Visualização">
         <button class="${F.projVis === 'gantt' ? 'on' : ''}" data-act="proj-vis" data-v="gantt">▤ Gantt</button>
         <button class="${F.projVis === 'lista' ? 'on' : ''}" data-act="proj-vis" data-v="lista">☰ Lista</button>
+        <button class="${F.projVis === 'acomp' ? 'on' : ''}" data-act="proj-vis" data-v="acomp" title="Detector de projetos esquecidos">◎ Acompanhamento</button>
       </div>
       <button class="btn primary" data-act="novo-projeto">+ Novo projeto</button>`;
     if (filtrosOcultos) return `<div class="toolbar compacta">
@@ -1619,10 +1639,12 @@ telas.projetos = () => {
     <div class="seg" role="group" aria-label="Visualização">
       <button class="${F.projVis === 'gantt' ? 'on' : ''}" data-act="proj-vis" data-v="gantt">▤ Gantt</button>
       <button class="${F.projVis === 'lista' ? 'on' : ''}" data-act="proj-vis" data-v="lista">☰ Lista</button>
+      <button class="${F.projVis === 'acomp' ? 'on' : ''}" data-act="proj-vis" data-v="acomp" title="Detector de projetos esquecidos">◎ Acompanhamento</button>
     </div>
     <button class="btn primary" data-act="novo-projeto">+ Novo projeto</button>
   </div>`}
-  ${F.projVis === 'gantt' ? (lista.length ? gantt(lista) : '<div class="card empty">Nenhum projeto para mostrar no roadmap.</div>') : lista.length ? `<div class="card tabela-wrap"><table class="tabela">
+  ${F.projVis === 'acomp' ? (lista.length ? `<div class="acomp-head"><span class="muted">Última interação com cada projeto (ação criada, alterada, concluída ou comentada, anotação, status report, reunião ou "Acompanhei"). Até 7 dias: acompanhado · 8 a 14: atenção · 15 ou mais: sem acompanhamento.</span><div>${resumoAcompanhamento(lista)}</div></div>${tabelaAcompanhamento(lista, false)}` : '<div class="card empty">Nenhum projeto encontrado.</div>')
+  : F.projVis === 'gantt' ? (lista.length ? gantt(lista) : '<div class="card empty">Nenhum projeto para mostrar no roadmap.</div>') : lista.length ? `<div class="card tabela-wrap"><table class="tabela">
     <thead><tr><th>ID</th><th>Projeto</th><th>Programa</th><th>Status</th><th>Saúde</th><th>PO</th><th>LT</th><th>Patrocinador</th>
       <th class="num">Abertas</th><th class="num">Atrasadas</th><th>Próx. cobrança</th></tr></thead>
     <tbody>${lista.map(p => {
@@ -1663,6 +1685,7 @@ telas.projeto = id => {
       <div class="toolbar" style="margin:6px 0 0">
         <select class="inline-sel" data-act="status-proj" data-id="${p.id}" title="Status do projeto">${opts(ST_PROJ, p.status)}</select>
         <select class="inline-sel saude-sel ${FAROL_SAUDE[p.saude] || ''}" data-act="saude-proj" data-id="${p.id}" title="Saúde (report semanal)">${opts(SAUDE_OPTS, p.saude || '')}</select>
+        ${(() => { const u = ultimaInteracao(p); return `<span class="ult-inter" title="${esc(u.origem)}${u.data ? ' em ' + fmt(u.data) : ''}">Última interação: <b>${quandoInter(u)}</b> ${sitBadge(u)}</span>${u.sit !== 'ok' ? `<button class="btn sm" data-act="acompanhei" data-id="${p.id}">✓ Acompanhei</button>` : ''}`; })()}
       </div>
     </div>
     <div class="toolbar" style="margin:0">
@@ -3399,27 +3422,161 @@ function formPessoa(p) {
     });
 }
 
+// ---------- acompanhamento: última interação de cada projeto (detector de projetos esquecidos) ----------
+// Conta como interação: ação criada, alterada, concluída ou comentada; anotação/decisão; status report; reunião; ou "Acompanhei" registrado.
+const SIT_ACOMP = { ok: ['Acompanhado', 'green'], atencao: ['Atenção', 'amber'], sem: ['Sem acompanhamento', 'red'] };
+const diaLocal = s => { if (!s) return ''; s = String(s); if (s.length <= 10) return s; const d = new Date(s); if (isNaN(d)) return s.slice(0, 10); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function ultimaInteracao(p) {
+  let best = null; const h = hoje();
+  const add = (em, origem) => { const d = diaLocal(em); if (!d || d > h) return; if (!best || d > best.data) best = { data: d, origem }; };
+  add(p.acompanhadoEm, 'Acompanhamento registrado');
+  db.acoes.forEach(a => {
+    if (a.projetoId !== p.id) return;
+    const n = a.num ? ' #' + a.num : '';
+    if (a.criadoEm && !(a.serieId && !a.alteradoEm)) add(a.criadoEm, `Ação${n} criada`);
+    add(a.alteradoEm, `Ação${n} atualizada`); add(a.concluidoEm, `Ação${n} concluída`);
+    (a.comentarios || []).forEach(c => add(c.em, `Comentário na ação${n}`));
+  });
+  db.anotacoes.forEach(x => { if (x.projetoId === p.id) add(x.data, x.tipo === 'Decisão' ? 'Decisão registrada' : (x.tipo || 'Anotação')); });
+  db.reports.forEach(r => { if (r.projetoId === p.id) add(r.data, 'Status report'); });
+  (db.reunioes || []).forEach(r => { if (r.projetoId === p.id) add(r.data, 'Reunião'); });
+  if (!best) return { data: '', dias: Infinity, origem: 'Nenhuma interação registrada', sit: 'sem' };
+  best.dias = Math.max(0, -diffDias(best.data));
+  best.sit = best.dias >= 15 ? 'sem' : best.dias >= 8 ? 'atencao' : 'ok';
+  return best;
+}
+const quandoInter = u => !u.data ? 'Nunca' : u.dias === 0 ? 'Hoje' : u.dias === 1 ? 'Ontem' : `${u.dias} dias`;
+const sitBadge = u => `<span class="badge ${SIT_ACOMP[u.sit][1]}">${SIT_ACOMP[u.sit][0]}</span>`;
+function tabelaAcompanhamento(lista, compacta) {
+  const linhas = lista.map(p => ({ p, u: ultimaInteracao(p) })).sort((a, b) => b.u.dias - a.u.dias || a.p.nome.localeCompare(b.p.nome, 'pt-BR'));
+  return `<div class="card tabela-wrap"><table class="tabela acomp">
+    <thead><tr><th>Projeto</th><th>Última interação</th>${compacta ? '' : '<th>O que foi</th>'}<th>Situação</th>${compacta ? '' : '<th class="num">Abertas</th>'}<th></th></tr></thead>
+    <tbody>${linhas.map(({ p, u }) => `<tr class="acomp-${u.sit}" data-act="abrir-projeto" data-id="${p.id}">
+      <td class="nome"><a href="#projeto/${p.id}">${esc(nomeProj(p))}</a></td>
+      <td title="${u.data ? fmt(u.data) : ''}"><b>${quandoInter(u)}</b>${u.data && u.dias > 1 ? ` <span class="muted">(${fmt(u.data)})</span>` : ''}${compacta ? `<div class="muted" style="font-size:12px">${esc(u.origem)}</div>` : ''}</td>
+      ${compacta ? '' : `<td class="muted">${esc(u.origem)}</td>`}
+      <td>${sitBadge(u)}</td>
+      ${compacta ? '' : `<td class="num">${db.acoes.filter(a => a.projetoId === p.id && aberta(a)).length}</td>`}
+      <td class="num"><button class="btn sm" data-act="acompanhei" data-id="${p.id}" title="Registrar que você acompanhou este projeto hoje">✓ Acompanhei</button></td>
+    </tr>`).join('')}</tbody></table></div>`;
+}
+function resumoAcompanhamento(lista) {
+  const c = { ok: 0, atencao: 0, sem: 0 }; lista.forEach(p => c[ultimaInteracao(p).sit]++);
+  return `<span class="badge green">${c.ok} acompanhado${c.ok === 1 ? '' : 's'}</span> <span class="badge amber">${c.atencao} em atenção</span> <span class="badge red">${c.sem} sem acompanhamento</span>`;
+}
+// Marca quando cada ação foi alterada (comparando com a versão anterior), para medir o acompanhamento.
+let snapAcoes = null, snapDb = null;
+const chaveAcao = a => { const { alteradoEm, ...r } = a; return JSON.stringify(r); };
+function carimbarAlteracoes() {
+  if (snapDb !== db || !snapAcoes) { snapDb = db; snapAcoes = new Map(db.acoes.map(a => [a.id, chaveAcao(a)])); return; }
+  const agora = new Date().toISOString();
+  db.acoes.forEach(a => {
+    const ant = snapAcoes.get(a.id);
+    if (ant === undefined) { if (!a.serieId) { a.criadoEm = a.criadoEm || agora; a.alteradoEm = agora; } }
+    else if (ant !== chaveAcao(a)) a.alteradoEm = agora;
+    snapAcoes.set(a.id, chaveAcao(a));
+  });
+}
+
+// ---------- radar de pessoas: tudo o que está pendente com alguém, em todos os projetos ----------
+function papeisDaPessoa(pe) {
+  const nome = norm(pe.nome), papeis = [];
+  const casa = campo => {
+    const c = norm(campo || '').trim(); if (!c) return false;
+    if (c === nome || c.startsWith(nome + ' ')) return true;
+    // "Luciana" no projeto bate com "Luciana Souza" só se não houver outra Luciana cadastrada.
+    return nome.startsWith(c + ' ') && db.pessoas.filter(x => norm(x.nome).startsWith(c + ' ') || norm(x.nome) === c).length === 1;
+  };
+  db.projetos.filter(ativo).forEach(p => [['patrocinador', 'Patrocinador'], ['gp', 'GP'], ['po', 'PO'], ['lt', 'LT']].forEach(([k, r]) => { if (casa(p[k])) papeis.push({ p, r }); }));
+  return papeis;
+}
+function acoesAbertasDe(id) { return db.acoes.filter(a => aberta(a) && temResp(a, id)).sort(porData); }
+function pautaTexto(pe) {
+  const abertas = acoesAbertasDe(pe.id), grupos = new Map();
+  abertas.forEach(a => { const k = a.projetoId || ''; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(a); });
+  const linhas = [`Pauta com ${pe.nome} · ${fmt(hoje())}`, ''];
+  grupos.forEach((lst, pid) => {
+    const p = projeto(pid); linhas.push(p ? nomeProj(p) : 'Sem projeto');
+    lst.forEach(a => { const d = a.lembrete ? diffDias(a.lembrete) : null;
+      linhas.push(`  • ${a.num ? '#' + a.num + ' ' : ''}${a.item}${a.critica ? ' [CRÍTICA]' : ''} · ${d == null ? 'sem data' : d < 0 ? `venceu em ${fmt(a.lembrete)} (${-d} dia${d === -1 ? '' : 's'})` : d === 0 ? 'vence hoje' : 'prazo ' + fmt(a.lembrete)}`); });
+    linhas.push('');
+  });
+  return linhas.join('\n').trim();
+}
+async function copiarTexto(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) { }
+  const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = 0; document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) { } ta.remove(); return ok;
+}
+telas.pessoa = id => {
+  const pe = pessoa(id);
+  if (!pe) return '<p>Pessoa não encontrada. <a href="#pessoas">Voltar</a></p>';
+  const abertas = acoesAbertasDe(id);
+  const late = abertas.filter(a => situacao(a) === 'atrasada'), hj = abertas.filter(a => situacao(a) === 'hoje');
+  const sem7 = abertas.filter(a => situacao(a) === 'futura' && diffDias(a.lembrete) <= 7);
+  const crit = abertas.filter(a => a.critica).length;
+  const feitas30 = db.acoes.filter(a => !aberta(a) && temResp(a, id) && a.concluidoEm && a.concluidoEm >= addDias(hoje(), -30)).length;
+  const grupos = new Map();
+  abertas.forEach(a => { const k = a.projetoId || ''; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(a); });
+  const ordem = [...grupos.entries()].sort((x, y) => y[1].filter(a => situacao(a) === 'atrasada').length - x[1].filter(a => situacao(a) === 'atrasada').length || y[1].length - x[1].length);
+  const papeis = papeisDaPessoa(pe);
+  const info = [pe.cargo, pe.area].filter(Boolean).map(esc).join(' · ');
+  const contato = [pe.email && `<a href="mailto:${esc(pe.email)}">${esc(pe.email)}</a>`, pe.telefone && esc(pe.telefone)].filter(Boolean).join(' · ');
+  return `${banner()}
+  <a class="back" href="#pessoas">← Pessoas</a>
+  <div class="detail-head">
+    <div><h1>${esc(pe.nome)}${pe.id === db.config.euId ? ' <span class="badge blue">Você</span>' : ''}</h1>
+      <p class="sub" style="margin:2px 0 0">${info || 'Radar de pendências'}${contato ? ' · ' + contato : ''}</p></div>
+    <div class="toolbar" style="margin:0">
+      ${abertas.length ? `<button class="btn primary" data-act="copiar-pauta" data-id="${id}" title="Copiar a lista de pendências para colar no Teams, e-mail ou anotações">📋 Copiar pauta</button>` : ''}
+      ${pe.email && abertas.length ? `<button class="btn teams" data-act="pauta-teams" data-id="${id}" title="Abrir conversa no Teams com a pauta">💬 Conversar no Teams</button>` : ''}
+      <button class="btn" data-act="nova-acao-pessoa" data-id="${id}">+ Nova ação</button>
+      <button class="btn" data-act="editar-pessoa" data-id="${id}">Editar cadastro</button>
+    </div>
+  </div>
+  <div class="kpis">
+    <div class="card kpi"><div class="n">${abertas.length}</div><div class="l">Pendências abertas${crit ? ` · <b class="r-Vermelho">${crit} crítica${crit > 1 ? 's' : ''}</b>` : ''}</div></div>
+    <div class="card kpi red"><div class="n">${late.length}</div><div class="l">Atrasadas</div></div>
+    <div class="card kpi amber"><div class="n">${hj.length + sem7.length}</div><div class="l">Vencem hoje ou em 7 dias</div></div>
+    <div class="card kpi blue"><div class="n">${grupos.size}</div><div class="l">Projeto${grupos.size === 1 ? '' : 's'} com pendência · ${feitas30} entregue${feitas30 === 1 ? '' : 's'} em 30 dias</div></div>
+  </div>
+  ${papeis.length ? `<div class="card section"><div class="section-head"><h2>Papéis nos projetos ativos</h2></div><div class="papeis">${papeis.map(x => `<a class="chip" href="#projeto/${x.p.id}"><b>${x.r}</b> · ${esc(nomeProj(x.p))}</a>`).join('')}</div></div>` : ''}
+  ${ordem.length ? `<div class="bloco-titulo"><h2>Pauta da conversa</h2><span class="muted">Tudo o que está pendente com ${esc(pe.nome.split(' ')[0])}, por projeto, do mais atrasado para o mais novo</span></div>
+    ${ordem.map(([pid, lst]) => { const p = projeto(pid); return blocoAcoes(p ? `<a href="#projeto/${p.id}">${esc(nomeProj(p))}</a>` : 'Sem projeto', lst, '', '', false); }).join('')}`
+    : `<div class="card section empty">Nenhuma pendência aberta com ${esc(pe.nome.split(' ')[0])}. 🎉</div>`}`;
+};
+
 telas.pessoas = () => {
   const q = norm(F.pesQ);
-  const lista = pessoasOrdenadas().filter(p => !q || norm([p.nome, p.email, p.area, p.cargo, p.telefone].join(' ')).includes(q));
+  const pend = p => { const ab = acoesAbertasDe(p.id); return { ab, late: ab.filter(a => situacao(a) === 'atrasada').length, proj: new Set(ab.map(a => a.projetoId || '-')).size }; };
+  let lista = pessoasOrdenadas().filter(p => !q || norm([p.nome, p.email, p.area, p.cargo, p.telefone].join(' ')).includes(q));
+  if (F.pesOrdem === 'pend') lista = lista.map(p => [p, pend(p)]).sort((a, b) => b[1].late - a[1].late || b[1].ab.length - a[1].ab.length).map(x => x[0]);
+  const radar = db.pessoas.filter(p => p.id !== db.config.euId).map(p => [p, pend(p)]).filter(x => x[1].ab.length).sort((a, b) => b[1].late - a[1].late || b[1].ab.length - a[1].ab.length).slice(0, 8);
   const semEmail = db.pessoas.filter(p => !p.email).length;
   return `${banner()}
   <h1>Pessoas</h1>
   <p class="sub">${db.pessoas.length} pessoa${db.pessoas.length === 1 ? '' : 's'} cadastrada${db.pessoas.length === 1 ? '' : 's'}${semEmail ? ` · <span class="r-Amarelo">${semEmail} sem e-mail</span>` : ''}</p>
   <div class="toolbar">
     ${busca('pesQ', 'Buscar nome, e-mail, área…')}
+    ${selFiltro('pesOrdem', [['', 'Ordenar: nome'], ['pend', 'Ordenar: mais pendências']])}
     <span class="grow"></span>
     <button class="btn primary" data-act="nova-pessoa">+ Nova pessoa</button>
   </div>
+  ${radar.length && !q ? `<div class="bloco-titulo"><h2>📡 Radar de pessoas</h2><span class="muted">Quem tem mais pendências com você, somando todos os projetos. Abra antes de conversar com a pessoa.</span></div>
+  <div class="radar-grid">${radar.map(([p, x]) => `<button class="card radar-card${x.late ? ' tem-late' : ''}" data-act="abrir-pessoa" data-id="${p.id}">
+    <span class="rc-av">${esc(p.nome.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase())}</span>
+    <span class="rc-tx"><b>${esc(p.nome)}</b><span class="muted">${x.ab.length} pendência${x.ab.length > 1 ? 's' : ''} em ${x.proj} projeto${x.proj > 1 ? 's' : ''}</span></span>
+    ${x.late ? `<span class="badge red">${x.late} atrasada${x.late > 1 ? 's' : ''}</span>` : ''}</button>`).join('')}</div>` : ''}
   ${lista.length ? `<div class="card tabela-wrap"><table class="tabela">
-    <thead><tr><th>Nome</th><th>E-mail</th><th>Área / Empresa</th><th>Cargo / Papel</th><th>Telefone</th><th class="num">Ações abertas</th></tr></thead>
+    <thead><tr><th>Nome</th><th>E-mail</th><th>Área / Empresa</th><th>Cargo / Papel</th><th>Telefone</th><th class="num">Projetos</th><th class="num">Ações abertas</th></tr></thead>
     <tbody>${lista.map(p => {
       const abertas = db.acoes.filter(a => aberta(a) && temResp(a, p.id));
       const late = abertas.filter(a => situacao(a) === 'atrasada').length;
-      return `<tr data-act="editar-pessoa" data-id="${p.id}">
+      const nProj = new Set(abertas.map(a => a.projetoId || '-')).size;
+      return `<tr data-act="abrir-pessoa" data-id="${p.id}" title="Abrir o radar de ${esc(p.nome)}">
         <td class="nome">${esc(p.nome)}${p.id === db.config.euId ? ' <span class="badge blue">Você</span>' : ''}</td>
         <td>${p.email ? esc(p.email) : '<span class="muted">—</span>'}</td>
-        <td>${esc(p.area || '—')}</td><td>${esc(p.cargo || '—')}</td><td>${esc(p.telefone || '—')}</td>
+        <td>${esc(p.area || '—')}</td><td>${esc(p.cargo || '—')}</td><td>${esc(p.telefone || '—')}</td><td class="num">${abertas.length ? nProj : '<span class="muted">—</span>'}</td>
         <td class="num">${abertas.length ? `<button class="link-btn" data-act="acoes-da-pessoa" data-id="${p.id}" title="Ver as ações desta pessoa">${abertas.length}${late ? ` <span class="late">(${late} atrasada${late > 1 ? 's' : ''})</span>` : ''}</button>` : '0'}</td>
       </tr>`;
     }).join('')}</tbody></table></div>` : '<div class="card empty">Nenhuma pessoa encontrada.</div>'}`;
@@ -3525,8 +3682,9 @@ function rota() {
   if (gerarRecorrencias()) persistir();
   const [v, id] = rotaAtual.split('/');
   const tela = telas[v] ? v : 'hoje';
-  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === (tela === 'projeto' ? 'projetos' : tela)));
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === (tela === 'projeto' ? 'projetos' : tela === 'pessoa' ? 'pessoas' : tela)));
   document.body.dataset.tela = tela;
+  carimbarAlteracoes();
   const novaTela = rotaAtual !== ultimaRota; ultimaRota = rotaAtual;
   const mn = $('#main'); mn.classList.remove('entra');
   mn.innerHTML = telas[tela](id);
@@ -3624,6 +3782,12 @@ document.addEventListener('click', e => {
     }
     case 'nova-pessoa': formPessoa(null); break;
     case 'editar-pessoa': formPessoa(pessoa(id)); break;
+    case 'abrir-pessoa': ir('pessoa/' + id); break;
+    case 'copiar-pauta': copiarTexto(pautaTexto(pessoa(id))).then(ok => toast(ok ? 'Pauta copiada: cole no Teams, e-mail ou anotações' : 'Não consegui copiar')); break;
+    case 'pauta-teams': { const pe = pessoa(id); window.open('https://teams.microsoft.com/l/chat/0/0?users=' + encodeURIComponent(pe.email) + '&message=' + encodeURIComponent(pautaTexto(pe)), '_blank'); break; }
+    case 'nova-acao-pessoa': formAcao(null, '', { responsaveis: [id] }); break;
+    case 'ver-acomp': F.projVis = 'acomp'; F.projStatus = 'ativos'; ir('projetos'); break;
+    case 'acompanhei': { const p = projeto(id); if (p) { p.acompanhadoEm = new Date().toISOString(); persistir(); rota(); toast('Acompanhamento registrado: ' + nomeProj(p)); } break; }
     case 'acoes-da-pessoa': F.acResp = id; F.acStatus = 'abertas'; F.acProj = ''; F.acQ = ''; ir('acoes'); break;
     case 'form-excluir':
       if (!formAtual) return;
