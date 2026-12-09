@@ -147,7 +147,7 @@ html.escuro{.brand-logo{background:#fff;padding:6px 8px}}
 .subs-lst{display:flex;flex-direction:column;gap:3px;margin:6px 0 2px 16px;padding-left:10px;border-left:2px solid var(--line)}
 .sub-l{display:flex;align-items:center;gap:8px;font-size:13px;min-height:26px}
 .sub-l .sub-t{flex:1;min-width:0}
-.sub-l .sub-d{font-size:12px;color:var(--muted)}.sub-l .sub-d.late{color:var(--red);font-weight:600}
+.sub-l .sub-d{font-size:12px;color:var(--muted);width:64px;flex:none}.sub-l .sub-d.late{color:var(--red);font-weight:600}
 .sub-l .sub-del{visibility:hidden}.sub-l:hover .sub-del{visibility:visible}
 .sub-l.nova input{font:inherit;font-size:13px;padding:4px 8px}
 .sub-l.nova .sub-rapida{flex:1;min-width:0}.sub-l.nova .sub-rapida-dt{width:140px}
@@ -789,8 +789,8 @@ main.entra>*:nth-child(2){animation-delay:.04s}main.entra>*:nth-child(3){animati
         <p><b>🎤 Por voz</b>: o botão redondo no canto cria uma ação falando (projeto, o que fazer, quem e quando). Você confere no formulário antes de gravar.</p>
         <p><b>Nuvem</b>: conectado à nuvem, os dados ficam no seu repositório privado do GitHub e sincronizam sozinhos (15 s após cada alteração) entre todos os aparelhos. Abra pelo link do PMTask360 no celular ou notebook e informe o token uma vez em cada aparelho.</p>
       </details>
-      <div class="versao" title="PMTask360 · Gestão de Projetos&#10;Versão 1.17 de 09/12/2026&#10;Um responsável por ação e subatividades com checklist&#10;v1.16: Radar de pessoas (pendências por pessoa em todos os projetos) e detector de projetos esquecidos&#10;v1.15: Novo visual (tema escuro com vidro e brilho, menu com pílula deslizante) e abertura animada&#10;v1.14: Nuvem conectada: sincronização, backup e desconectar ficam em ⚙ Configurações&#10;v1.13: 🎤 Nova ação por voz, interpretada pelo Claude (ou por regras simples), com conferência antes de gravar&#10;v1.12: Nuvem: os mesmos dados no celular, notebook e outros aparelhos (GitHub)&#10;v1.11: Versão do dia baixada automaticamente (1x por dia, se houver alteração)&#10;v1.10: Volta ao arquivo único: dados guardados sozinhos no navegador; Salvar baixa uma versão nova com dia e horário no nome&#10;v1.7: Roadmap ocupa a largura da tela; salvamento automático a cada 5 min; ID antes do nome do projeto; linha de ação não quebra com texto longo&#10;v1.6: ID, início, término, GP, PO, LT, patrocinador e % concluído lidos do cronograma; novo campo GP&#10;v1.5: Objetivo do projeto lido do cronograma (.pmv.json), com preenchimento manual para projetos sem arquivo&#10;v1.4.5: Menu recolhido: logo e botão centralizados&#10;v1.4.4: Campo Cronograma retirado da edição do projeto (o cronograma é vinculado na página do projeto)&#10;v1.4.3: Coluna Responsável no Gantt da semana&#10;v1.4.2: Gantt da semana sem as atividades concluídas; logo menor e centralizado&#10;v1.4.1: correção: vincular o cronograma não funcionava com o arquivo aberto do disco&#10;v1.4: logo do PMTask360; botão verde ao vincular o cronograma e botão Carregar dados&#10;v1.3: Gantt da semana na página do projeto, lido do cronograma (.pmv.json do PMView360) e atualizado na primeira abertura do dia&#10;v1.2: o sistema passa a se chamar PMTask360 (arquivo PMTask360.html)&#10;v1.1: projeto Público/Privado (privado fica fora do Relatório de status, mas aparece no roadmap) e filtro Públicos/Privados&#10;&#10;Inclui: Cobrar hoje, Projetos (Gantt e lista), Ações com comentários e flag crítica,&#10;Anotações, Pessoas, Relatório de status, cobrança pelo Teams e importação de reunião.">
-        <span class="lbl">PMTask360</span><b>v1.17</b><span class="lbl">09/12/2026</span>
+      <div class="versao" title="PMTask360 · Gestão de Projetos&#10;Versão 1.17.1 de 09/12/2026&#10;Subatividades: data antes da descrição&#10;v1.17: Um responsável por ação e subatividades com checklist&#10;v1.16: Radar de pessoas (pendências por pessoa em todos os projetos) e detector de projetos esquecidos&#10;v1.15: Novo visual (tema escuro com vidro e brilho, menu com pílula deslizante) e abertura animada&#10;v1.14: Nuvem conectada: sincronização, backup e desconectar ficam em ⚙ Configurações&#10;v1.13: 🎤 Nova ação por voz, interpretada pelo Claude (ou por regras simples), com conferência antes de gravar&#10;v1.12: Nuvem: os mesmos dados no celular, notebook e outros aparelhos (GitHub)&#10;v1.11: Versão do dia baixada automaticamente (1x por dia, se houver alteração)&#10;v1.10: Volta ao arquivo único: dados guardados sozinhos no navegador; Salvar baixa uma versão nova com dia e horário no nome&#10;v1.7: Roadmap ocupa a largura da tela; salvamento automático a cada 5 min; ID antes do nome do projeto; linha de ação não quebra com texto longo&#10;v1.6: ID, início, término, GP, PO, LT, patrocinador e % concluído lidos do cronograma; novo campo GP&#10;v1.5: Objetivo do projeto lido do cronograma (.pmv.json), com preenchimento manual para projetos sem arquivo&#10;v1.4.5: Menu recolhido: logo e botão centralizados&#10;v1.4.4: Campo Cronograma retirado da edição do projeto (o cronograma é vinculado na página do projeto)&#10;v1.4.3: Coluna Responsável no Gantt da semana&#10;v1.4.2: Gantt da semana sem as atividades concluídas; logo menor e centralizado&#10;v1.4.1: correção: vincular o cronograma não funcionava com o arquivo aberto do disco&#10;v1.4: logo do PMTask360; botão verde ao vincular o cronograma e botão Carregar dados&#10;v1.3: Gantt da semana na página do projeto, lido do cronograma (.pmv.json do PMView360) e atualizado na primeira abertura do dia&#10;v1.2: o sistema passa a se chamar PMTask360 (arquivo PMTask360.html)&#10;v1.1: projeto Público/Privado (privado fica fora do Relatório de status, mas aparece no roadmap) e filtro Públicos/Privados&#10;&#10;Inclui: Cobrar hoje, Projetos (Gantt e lista), Ações com comentários e flag crítica,&#10;Anotações, Pessoas, Relatório de status, cobrança pelo Teams e importação de reunião.">
+        <span class="lbl">PMTask360</span><b>v1.17.1</b><span class="lbl">09/12/2026</span>
       </div>
     </div>
   </aside>
@@ -1478,8 +1478,8 @@ const subsAbertos = new Set(); // ações com a lista de subatividades aberta na
 function linhaSubEd(s) {
   return `<div class="sub${s.feita ? ' feita' : ''}" data-sid="${s.id}">
     <input type="checkbox" data-sub="tick" ${s.feita ? 'checked' : ''} title="Marcar como concluída">
-    <input type="text" class="sub-txt" value="${esc(s.texto)}" aria-label="Subatividade">
     <input type="date" class="sub-dt" value="${esc(s.data || '')}" aria-label="Data">
+    <input type="text" class="sub-txt" value="${esc(s.texto)}" aria-label="Subatividade">
     <button type="button" class="sub-del" data-sub="del" title="Excluir subatividade">×</button>
   </div>`;
 }
@@ -1489,8 +1489,8 @@ function editorSubs(v) {
     <div class="subs-tit">Subatividades <span class="muted subs-cont"></span></div>
     <div class="subs-lista">${subs.map(linhaSubEd).join('')}</div>
     <div class="subs-novo">
-      <input type="text" class="sub-nome" placeholder="Nova subatividade… (Enter para adicionar)" autocomplete="off">
       <input type="date" class="sub-data" aria-label="Data da nova subatividade">
+      <input type="text" class="sub-nome" placeholder="Nova subatividade… (Enter para adicionar)" autocomplete="off">
       <button type="button" class="btn sm" data-sub="add">+ Adicionar</button>
     </div>
     <input type="hidden" name="subs" value="${esc(JSON.stringify(subs))}">
@@ -1510,7 +1510,7 @@ function subsAdd(ed) {
   const nome = ed.querySelector('.sub-nome'), dt = ed.querySelector('.sub-data');
   if (!nome.value.trim()) { nome.focus(); return; }
   ed.querySelector('.subs-lista').insertAdjacentHTML('beforeend', linhaSubEd({ id: uid(), texto: nome.value.trim(), data: dt.value, feita: false }));
-  nome.value = ''; dt.value = ''; nome.focus(); subsSync(ed);
+  nome.value = ''; dt.value = ''; dt.focus(); subsSync(ed);
 }
 $('#modal').addEventListener('keydown', e => {
   const ed = e.target.closest('.subs-ed'); if (!ed || e.key !== 'Enter') return;
@@ -1536,10 +1536,10 @@ function blocoSubs(a) {
       const atr = !s.feita && s.data && diffDias(s.data) < 0;
       return `<div class="sub-l${s.feita ? ' feita' : ''}">
         <input type="checkbox" data-act="sub-tick" data-id="${a.id}" data-sid="${s.id}" ${s.feita ? 'checked' : ''} title="Marcar como concluída">
-        <span class="sub-t">${esc(s.texto)}</span>${s.data ? `<span class="sub-d${atr ? ' late' : ''}">${fmt(s.data)}</span>` : ''}
+        <span class="sub-d${atr ? ' late' : ''}">${s.data ? fmt(s.data) : '—'}</span><span class="sub-t">${esc(s.texto)}</span>
         <button class="sub-del" data-act="sub-del" data-id="${a.id}" data-sid="${s.id}" title="Excluir subatividade">×</button></div>`;
     }).join('')}
-      <div class="sub-l nova"><input type="text" class="sub-rapida" data-id="${a.id}" placeholder="Nova subatividade… (Enter)" autocomplete="off"><input type="date" class="sub-rapida-dt" aria-label="Data"></div>
+      <div class="sub-l nova"><input type="date" class="sub-rapida-dt" aria-label="Data"><input type="text" class="sub-rapida" data-id="${a.id}" placeholder="Nova subatividade… (Enter)" autocomplete="off"></div>
     </div>` : ''}
   </div>`;
 }
@@ -1547,10 +1547,10 @@ document.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || !e.target.matches('.sub-rapida, .sub-rapida-dt')) return;
   e.preventDefault();
   const box = e.target.closest('.sub-l'), inp = box.querySelector('.sub-rapida'), a = db.acoes.find(x => x.id === inp.dataset.id);
-  if (!a || !inp.value.trim()) { inp.focus(); return; }
+  if (!a || !inp.value.trim()) { inp.focus(); return; } // data primeiro, depois o nome
   a.subs = subsDe(a).concat({ id: uid(), texto: inp.value.trim(), data: box.querySelector('.sub-rapida-dt').value, feita: false, feitaEm: '' });
   persistir(); rota();
-  const novo = document.querySelector(`.sub-rapida[data-id="${a.id}"]`); if (novo) novo.focus();
+  const novo = document.querySelector(`.sub-rapida[data-id="${a.id}"]`); if (novo) novo.closest('.sub-l').querySelector('.sub-rapida-dt').focus();
 });
 
 function linhaAcao(a, mostrarProjeto = true) {
