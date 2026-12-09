@@ -125,6 +125,39 @@ html.escuro{.brand-logo{background:#fff;padding:6px 8px}}
 .tabela.acomp tr.acomp-atencao td:first-child{box-shadow:inset 3px 0 0 var(--amber)}
 .ult-inter{font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
 .ult-inter b{color:var(--ink)}
+.subs-ed{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.subs-tit{font-size:13px;font-weight:600}
+.subs-lista{display:flex;flex-direction:column;gap:4px}
+.sub,.subs-novo{display:flex;align-items:center;gap:8px}
+.sub .sub-txt,.subs-novo .sub-nome{flex:1;min-width:0}
+.sub .sub-dt,.subs-novo .sub-data{width:150px;flex:none}
+.sub input[type=text],.sub input[type=date]{border-color:transparent;background:transparent;padding:5px 6px}
+.sub input[type=text]:hover,.sub input[type=date]:hover,.sub input:focus{border-color:var(--line);background:var(--panel2)}
+.sub.feita .sub-txt,.sub-l.feita .sub-t{text-decoration:line-through;color:var(--muted)}
+.sub input[type=checkbox],.sub-l input[type=checkbox]{width:17px;height:17px;flex:none;accent-color:var(--green);cursor:pointer;margin:0}
+.sub-del{background:none;border:0;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:6px}
+.sub-del:hover{color:var(--red);background:var(--red-weak)}
+.subs-novo{border-top:1px dashed var(--line);padding-top:8px;margin-top:2px}
+.subs-wrap{margin-top:6px}
+.subs-tog{background:none;border:0;padding:2px 0;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.subs-tog:hover{color:var(--accent)}
+.subs-car{width:10px;display:inline-block}
+.subs-bar{display:inline-block;width:60px;height:5px;border-radius:5px;background:var(--gray-weak);overflow:hidden}
+.subs-bar i{display:block;height:100%;background:var(--green);border-radius:5px}
+.subs-lst{display:flex;flex-direction:column;gap:3px;margin:6px 0 2px 16px;padding-left:10px;border-left:2px solid var(--line)}
+.sub-l{display:flex;align-items:center;gap:8px;font-size:13px;min-height:26px}
+.sub-l .sub-t{flex:1;min-width:0}
+.sub-l .sub-d{font-size:12px;color:var(--muted)}.sub-l .sub-d.late{color:var(--red);font-weight:600}
+.sub-l .sub-del{visibility:hidden}.sub-l:hover .sub-del{visibility:visible}
+.sub-l.nova input{font:inherit;font-size:13px;padding:4px 8px}
+.sub-l.nova .sub-rapida{flex:1;min-width:0}.sub-l.nova .sub-rapida-dt{width:140px}
+@media (max-width:760px){.sub .sub-dt,.subs-novo .sub-data{width:128px}.sub-l .sub-del{visibility:visible}}
+#modal .subs-ed input{margin:0}
+#modal .subs-ed input[type=checkbox]{width:17px;height:17px;flex:none;padding:0}
+#modal .subs-ed .sub-txt,#modal .subs-ed .sub-nome{flex:1 1 auto;width:auto;min-width:0}
+#modal .subs-ed input[type=date]{width:150px;flex:none}
+#modal .subs-ed .btn{width:auto;flex:none;white-space:nowrap}
+@media (max-width:760px){#modal .subs-ed input[type=date]{width:128px}}
 .nv-carregando{padding:60px 20px;text-align:center;color:var(--muted);font-size:15px}
 .side-tools{display:flex;gap:6px}
 .side-tools button{flex:1}
@@ -756,8 +789,8 @@ main.entra>*:nth-child(2){animation-delay:.04s}main.entra>*:nth-child(3){animati
         <p><b>🎤 Por voz</b>: o botão redondo no canto cria uma ação falando (projeto, o que fazer, quem e quando). Você confere no formulário antes de gravar.</p>
         <p><b>Nuvem</b>: conectado à nuvem, os dados ficam no seu repositório privado do GitHub e sincronizam sozinhos (15 s após cada alteração) entre todos os aparelhos. Abra pelo link do PMTask360 no celular ou notebook e informe o token uma vez em cada aparelho.</p>
       </details>
-      <div class="versao" title="PMTask360 · Gestão de Projetos&#10;Versão 1.16 de 28/11/2026&#10;Radar de pessoas (pendências por pessoa em todos os projetos) e detector de projetos esquecidos&#10;v1.15: Novo visual (tema escuro com vidro e brilho, menu com pílula deslizante) e abertura animada&#10;v1.14: Nuvem conectada: sincronização, backup e desconectar ficam em ⚙ Configurações&#10;v1.13: 🎤 Nova ação por voz, interpretada pelo Claude (ou por regras simples), com conferência antes de gravar&#10;v1.12: Nuvem: os mesmos dados no celular, notebook e outros aparelhos (GitHub)&#10;v1.11: Versão do dia baixada automaticamente (1x por dia, se houver alteração)&#10;v1.10: Volta ao arquivo único: dados guardados sozinhos no navegador; Salvar baixa uma versão nova com dia e horário no nome&#10;v1.7: Roadmap ocupa a largura da tela; salvamento automático a cada 5 min; ID antes do nome do projeto; linha de ação não quebra com texto longo&#10;v1.6: ID, início, término, GP, PO, LT, patrocinador e % concluído lidos do cronograma; novo campo GP&#10;v1.5: Objetivo do projeto lido do cronograma (.pmv.json), com preenchimento manual para projetos sem arquivo&#10;v1.4.5: Menu recolhido: logo e botão centralizados&#10;v1.4.4: Campo Cronograma retirado da edição do projeto (o cronograma é vinculado na página do projeto)&#10;v1.4.3: Coluna Responsável no Gantt da semana&#10;v1.4.2: Gantt da semana sem as atividades concluídas; logo menor e centralizado&#10;v1.4.1: correção: vincular o cronograma não funcionava com o arquivo aberto do disco&#10;v1.4: logo do PMTask360; botão verde ao vincular o cronograma e botão Carregar dados&#10;v1.3: Gantt da semana na página do projeto, lido do cronograma (.pmv.json do PMView360) e atualizado na primeira abertura do dia&#10;v1.2: o sistema passa a se chamar PMTask360 (arquivo PMTask360.html)&#10;v1.1: projeto Público/Privado (privado fica fora do Relatório de status, mas aparece no roadmap) e filtro Públicos/Privados&#10;&#10;Inclui: Cobrar hoje, Projetos (Gantt e lista), Ações com comentários e flag crítica,&#10;Anotações, Pessoas, Relatório de status, cobrança pelo Teams e importação de reunião.">
-        <span class="lbl">PMTask360</span><b>v1.16</b><span class="lbl">28/11/2026</span>
+      <div class="versao" title="PMTask360 · Gestão de Projetos&#10;Versão 1.17 de 09/12/2026&#10;Um responsável por ação e subatividades com checklist&#10;v1.16: Radar de pessoas (pendências por pessoa em todos os projetos) e detector de projetos esquecidos&#10;v1.15: Novo visual (tema escuro com vidro e brilho, menu com pílula deslizante) e abertura animada&#10;v1.14: Nuvem conectada: sincronização, backup e desconectar ficam em ⚙ Configurações&#10;v1.13: 🎤 Nova ação por voz, interpretada pelo Claude (ou por regras simples), com conferência antes de gravar&#10;v1.12: Nuvem: os mesmos dados no celular, notebook e outros aparelhos (GitHub)&#10;v1.11: Versão do dia baixada automaticamente (1x por dia, se houver alteração)&#10;v1.10: Volta ao arquivo único: dados guardados sozinhos no navegador; Salvar baixa uma versão nova com dia e horário no nome&#10;v1.7: Roadmap ocupa a largura da tela; salvamento automático a cada 5 min; ID antes do nome do projeto; linha de ação não quebra com texto longo&#10;v1.6: ID, início, término, GP, PO, LT, patrocinador e % concluído lidos do cronograma; novo campo GP&#10;v1.5: Objetivo do projeto lido do cronograma (.pmv.json), com preenchimento manual para projetos sem arquivo&#10;v1.4.5: Menu recolhido: logo e botão centralizados&#10;v1.4.4: Campo Cronograma retirado da edição do projeto (o cronograma é vinculado na página do projeto)&#10;v1.4.3: Coluna Responsável no Gantt da semana&#10;v1.4.2: Gantt da semana sem as atividades concluídas; logo menor e centralizado&#10;v1.4.1: correção: vincular o cronograma não funcionava com o arquivo aberto do disco&#10;v1.4: logo do PMTask360; botão verde ao vincular o cronograma e botão Carregar dados&#10;v1.3: Gantt da semana na página do projeto, lido do cronograma (.pmv.json do PMView360) e atualizado na primeira abertura do dia&#10;v1.2: o sistema passa a se chamar PMTask360 (arquivo PMTask360.html)&#10;v1.1: projeto Público/Privado (privado fica fora do Relatório de status, mas aparece no roadmap) e filtro Públicos/Privados&#10;&#10;Inclui: Cobrar hoje, Projetos (Gantt e lista), Ações com comentários e flag crítica,&#10;Anotações, Pessoas, Relatório de status, cobrança pelo Teams e importação de reunião.">
+        <span class="lbl">PMTask360</span><b>v1.17</b><span class="lbl">09/12/2026</span>
       </div>
     </div>
   </aside>
@@ -846,6 +879,14 @@ function completar(d) {
       });
     });
   }
+  // Um responsável por ação: os demais (de versões antigas) ficam registrados na descrição.
+  d.acoes.forEach(a => {
+    if ((a.responsaveis || []).length <= 1) return;
+    const outros = a.responsaveis.slice(1).map(id => (d.pessoas.find(p => p.id === id) || {}).nome).filter(Boolean);
+    a.responsaveis = a.responsaveis.slice(0, 1);
+    a.responsavel = (d.pessoas.find(p => p.id === a.responsaveis[0]) || {}).nome || '';
+    if (outros.length) a.descricao = (a.descricao ? a.descricao + '\n' : '') + 'Também envolvido(s): ' + outros.join(', ');
+  });
   // Quem é o gerente (você): usado para separar "comigo" x "com outras pessoas".
   d.config = d.config || {};
   if (!d.config.euId || !d.pessoas.some(p => p.id === d.config.euId)) {
@@ -1402,7 +1443,7 @@ function gerarRecorrencias() {
     if (!prox || segunda(prox) > semanaAtual()) return;
     const regra = regraDe(ult);
     db.acoes.push({ id: uid(), serieId: sid, projetoId: ult.projetoId, item: ult.item, descricao: ult.descricao, critica: ult.critica || '',
-      responsaveis: (ult.responsaveis || []).slice(), responsavel: ult.responsavel || '', recorrencia: resumoRegra(regra), regra: Object.assign({}, regra),
+      responsaveis: (ult.responsaveis || []).slice(0, 1), responsavel: ult.responsavel || '', subs: subsDe(ult).map(x => ({ id: uid(), texto: x.texto, data: '', feita: false, feitaEm: '' })), recorrencia: resumoRegra(regra), regra: Object.assign({}, regra),
       status: 'Não Iniciado', lembrete: prox, criadoEm: hoje(), concluidoEm: '', comentarios: [] });
     criadas++;
   });
@@ -1431,6 +1472,87 @@ function dataRel(a) {
   return `${fmt(a.lembrete)}<br>em ${d} dias`;
 }
 
+// ---------- subatividades da ação ----------
+const subsDe = a => Array.isArray(a.subs) ? a.subs : [];
+const subsAbertos = new Set(); // ações com a lista de subatividades aberta na tela
+function linhaSubEd(s) {
+  return `<div class="sub${s.feita ? ' feita' : ''}" data-sid="${s.id}">
+    <input type="checkbox" data-sub="tick" ${s.feita ? 'checked' : ''} title="Marcar como concluída">
+    <input type="text" class="sub-txt" value="${esc(s.texto)}" aria-label="Subatividade">
+    <input type="date" class="sub-dt" value="${esc(s.data || '')}" aria-label="Data">
+    <button type="button" class="sub-del" data-sub="del" title="Excluir subatividade">×</button>
+  </div>`;
+}
+function editorSubs(v) {
+  const subs = subsDe(v);
+  return `<div class="subs-ed">
+    <div class="subs-tit">Subatividades <span class="muted subs-cont"></span></div>
+    <div class="subs-lista">${subs.map(linhaSubEd).join('')}</div>
+    <div class="subs-novo">
+      <input type="text" class="sub-nome" placeholder="Nova subatividade… (Enter para adicionar)" autocomplete="off">
+      <input type="date" class="sub-data" aria-label="Data da nova subatividade">
+      <button type="button" class="btn sm" data-sub="add">+ Adicionar</button>
+    </div>
+    <input type="hidden" name="subs" value="${esc(JSON.stringify(subs))}">
+  </div>`;
+}
+function subsSync(ed) {
+  const ant = new Map(JSON.parse(ed.querySelector('input[name=subs]').value || '[]').map(s => [s.id, s]));
+  const subs = [...ed.querySelectorAll('.sub')].map(r => {
+    const feita = r.querySelector('[data-sub=tick]').checked, velho = ant.get(r.dataset.sid) || {};
+    return { id: r.dataset.sid, texto: r.querySelector('.sub-txt').value.trim(), data: r.querySelector('.sub-dt').value, feita, feitaEm: feita ? (velho.feitaEm || hoje()) : '' };
+  }).filter(s => s.texto);
+  ed.querySelector('input[name=subs]').value = JSON.stringify(subs);
+  const f = subs.filter(s => s.feita).length;
+  ed.querySelector('.subs-cont').textContent = subs.length ? `${f}/${subs.length} concluída${subs.length > 1 ? 's' : ''}` : '';
+}
+function subsAdd(ed) {
+  const nome = ed.querySelector('.sub-nome'), dt = ed.querySelector('.sub-data');
+  if (!nome.value.trim()) { nome.focus(); return; }
+  ed.querySelector('.subs-lista').insertAdjacentHTML('beforeend', linhaSubEd({ id: uid(), texto: nome.value.trim(), data: dt.value, feita: false }));
+  nome.value = ''; dt.value = ''; nome.focus(); subsSync(ed);
+}
+$('#modal').addEventListener('keydown', e => {
+  const ed = e.target.closest('.subs-ed'); if (!ed || e.key !== 'Enter') return;
+  e.preventDefault(); // Enter aqui adiciona subatividade, não salva o formulário
+  if (e.target.matches('.sub-nome, .sub-data')) subsAdd(ed);
+  else ed.querySelector('.sub-nome').focus();
+});
+$('#modal').addEventListener('click', e => {
+  const b = e.target.closest('[data-sub]'), ed = e.target.closest('.subs-ed'); if (!b || !ed) return;
+  if (b.dataset.sub === 'add') subsAdd(ed);
+  else if (b.dataset.sub === 'del') { b.closest('.sub').remove(); subsSync(ed); }
+  else if (b.dataset.sub === 'tick') { b.closest('.sub').classList.toggle('feita', b.checked); subsSync(ed); }
+});
+$('#modal').addEventListener('input', e => { const ed = e.target.closest('.subs-ed'); if (ed && e.target.matches('.sub-txt, .sub-dt')) subsSync(ed); });
+// Na lista de ações: progresso, marcar, excluir e adicionar rápido.
+function blocoSubs(a) {
+  const subs = subsDe(a), f = subs.filter(s => s.feita).length, aberto = subsAbertos.has(a.id);
+  const pct = subs.length ? Math.round(f / subs.length * 100) : 0;
+  return `<div class="subs-wrap">
+    <button class="subs-tog" data-act="subs-tog" data-id="${a.id}" title="${aberto ? 'Esconder' : 'Mostrar'} subatividades">
+      <span class="subs-car">${aberto ? '▾' : '▸'}</span>${subs.length ? `☑ ${f}/${subs.length} subatividade${subs.length > 1 ? 's' : ''}<span class="subs-bar"><i style="width:${pct}%"></i></span>` : '+ Subatividades'}</button>
+    ${aberto ? `<div class="subs-lst">${subs.map(s => {
+      const atr = !s.feita && s.data && diffDias(s.data) < 0;
+      return `<div class="sub-l${s.feita ? ' feita' : ''}">
+        <input type="checkbox" data-act="sub-tick" data-id="${a.id}" data-sid="${s.id}" ${s.feita ? 'checked' : ''} title="Marcar como concluída">
+        <span class="sub-t">${esc(s.texto)}</span>${s.data ? `<span class="sub-d${atr ? ' late' : ''}">${fmt(s.data)}</span>` : ''}
+        <button class="sub-del" data-act="sub-del" data-id="${a.id}" data-sid="${s.id}" title="Excluir subatividade">×</button></div>`;
+    }).join('')}
+      <div class="sub-l nova"><input type="text" class="sub-rapida" data-id="${a.id}" placeholder="Nova subatividade… (Enter)" autocomplete="off"><input type="date" class="sub-rapida-dt" aria-label="Data"></div>
+    </div>` : ''}
+  </div>`;
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !e.target.matches('.sub-rapida, .sub-rapida-dt')) return;
+  e.preventDefault();
+  const box = e.target.closest('.sub-l'), inp = box.querySelector('.sub-rapida'), a = db.acoes.find(x => x.id === inp.dataset.id);
+  if (!a || !inp.value.trim()) { inp.focus(); return; }
+  a.subs = subsDe(a).concat({ id: uid(), texto: inp.value.trim(), data: box.querySelector('.sub-rapida-dt').value, feita: false, feitaEm: '' });
+  persistir(); rota();
+  const novo = document.querySelector(`.sub-rapida[data-id="${a.id}"]`); if (novo) novo.focus();
+});
+
 function linhaAcao(a, mostrarProjeto = true) {
   const s = situacao(a), p = projeto(a.projetoId);
   const coms = ordenarComentarios(a.comentarios), ult = coms[0];
@@ -1444,6 +1566,7 @@ function linhaAcao(a, mostrarProjeto = true) {
         ${respNomes(a) ? `<span>Resp.: <b>${esc(respNomes(a))}</b></span>` : ''}
         ${a.recorrencia ? `<span class="rec" title="Ação recorrente">↻ ${esc(a.recorrencia)}</span>` : ''}
       </div>
+      ${blocoSubs(a)}
       ${ult ? `<button class="acao-coment" data-act="editar-acao" data-id="${a.id}" title="${esc(coms.slice(0, 5).map(c => fmtDH(c.em) + ': ' + c.texto).join('\n'))}">💬 ${coms.length > 1 ? coms.length + ' · ' : ''}<b>${fmtDH(ult.em)}</b> ${esc(ult.texto.length > 90 ? ult.texto.slice(0, 90) + '…' : ult.texto)}</button>` : ''}
     </div>
     <div class="acao-data">${dataRel(a)}</div>
@@ -2486,13 +2609,14 @@ const CAMPOS = {
   acao: [
     { k: 'item', l: 'Ação', req: 1, full: 1 },
     { k: 'projetoId', l: 'Projeto', t: 'projeto', full: 1 },
-    { k: 'responsaveis', l: 'Responsável', t: 'pessoas', full: 1 },
+    { k: 'responsaveis', l: 'Responsável', t: 'pessoas', unico: 1, full: 1 },
     { k: 'lembrete', l: 'Data do lembrete (quando cobrar)', t: 'date' },
     { k: 'critica', l: 'Atividade crítica?', t: 'select', o: [['', 'Não'], ['sim', '🔴 Sim, destacar em vermelho']] },
     { k: 'recorrencia', l: 'Recorrência', t: 'recorrencia', full: 1 },
     { k: 'status', l: 'Status', t: 'select', o: ST_ACAO, controla: 1 },
     { k: 'concluidoEm', l: 'Concluída em', t: 'date', quando: ['Concluído'] },
-    { k: 'descricao', l: 'Descrição', t: 'textarea', full: 1 }
+    { k: 'descricao', l: 'Descrição', t: 'textarea', full: 1 },
+    { k: 'subs', l: 'Subatividades', t: 'subs', full: 1 }
   ],
   projeto: [
     { k: 'codigo', l: 'ID do projeto' },
@@ -2543,6 +2667,7 @@ function abrirForm(titulo, tipo, valores, aoSalvar, aoExcluir) {
   const campo = c => {
     // Editor de recorrência tem vários controles: fica numa div (dentro de <label> o clique iria para o 1º controle).
     if (c.t === 'recorrencia') return `<div class="full">${editorRecorrencia(valores)}</div>`;
+    if (c.t === 'subs') return `<div class="full">${editorSubs(valores)}</div>`;
     const v = valores[c.k] == null ? '' : valores[c.k];
     const attrs = `name="${c.k}"${c.req ? ' required' : ''}${c.controla ? ' data-controla="1"' : ''}`;
     let input;
@@ -2552,11 +2677,12 @@ function abrirForm(titulo, tipo, valores, aoSalvar, aoExcluir) {
       <input type="text" name="${c.k}__novo" placeholder="Digite o nome do novo programa" hidden>`;
     else if (c.t === 'pessoas') {
       const ids = Array.isArray(v) ? v : [];
-      input = `<div class="picker">
-        <div class="picker-box"><span class="picker-chips">${ids.map(chipPessoa).join('')}</span>
-          <input type="text" class="picker-input" placeholder="${ids.length ? 'Adicionar outra pessoa…' : 'Digite para buscar uma pessoa…'}" autocomplete="off"></div>
+      const unico = c.unico ? ' data-unico="1"' : '', lista1 = c.unico ? ids.slice(0, 1) : ids;
+      input = `<div class="picker"${unico}>
+        <div class="picker-box"><span class="picker-chips">${lista1.map(chipPessoa).join('')}</span>
+          <input type="text" class="picker-input" placeholder="${phPicker(c.unico, lista1.length)}" autocomplete="off"></div>
         <div class="picker-list" hidden></div>
-        <input type="hidden" name="${c.k}" value="${esc(ids.join(','))}">
+        <input type="hidden" name="${c.k}" value="${esc(lista1.join(','))}">
       </div>`;
     }
     else if (c.t === 'projeto') input = `<select ${attrs}>${opts([['', '(sem projeto)'], ...projetosOrdenados().map(p => [p.id, p.nome + (ativo(p) ? '' : ' · ' + p.status)])], v)}</select>`;
@@ -2576,11 +2702,12 @@ function abrirForm(titulo, tipo, valores, aoSalvar, aoExcluir) {
 }
 // ---------- seletor de pessoas (responsáveis) ----------
 const chipPessoa = id => { const p = pessoa(id); return p ? `<span class="chip-p" data-id="${id}">${esc(p.nome)}<button type="button" data-act="unpick" data-id="${id}" title="Remover">×</button></span>` : ''; };
+const phPicker = (unico, n) => unico ? (n ? 'Trocar o responsável…' : 'Digite para buscar o responsável…') : (n ? 'Adicionar outra pessoa…' : 'Digite para buscar uma pessoa…');
 const pickerIds = pk => pk.querySelector('input[type=hidden]').value.split(',').filter(Boolean);
 function pickerSet(pk, ids) {
   pk.querySelector('input[type=hidden]').value = ids.join(',');
   pk.querySelector('.picker-chips').innerHTML = ids.map(chipPessoa).join('');
-  pk.querySelector('.picker-input').placeholder = ids.length ? 'Adicionar outra pessoa…' : 'Digite para buscar uma pessoa…';
+  pk.querySelector('.picker-input').placeholder = phPicker(pk.dataset.unico, ids.length);
 }
 function pickerLista(pk) {
   const inp = pk.querySelector('.picker-input'), lista = pk.querySelector('.picker-list');
@@ -2600,8 +2727,10 @@ function pickerEscolher(pk, item) {
     db.pessoas.push({ id, nome: item.dataset.nome, email: '', telefone: '', area: '', observacoes: '' });
     toast(`"${item.dataset.nome}" cadastrada em Pessoas`);
   }
+  const inp = pk.querySelector('.picker-input');
+  if (pk.dataset.unico) { pickerSet(pk, [id]); inp.value = ''; pk.querySelector('.picker-list').hidden = true; return; }
   pickerSet(pk, [...pickerIds(pk), id]);
-  const inp = pk.querySelector('.picker-input'); inp.value = ''; inp.focus(); pickerLista(pk);
+  inp.value = ''; inp.focus(); pickerLista(pk);
 }
 $('#modal').addEventListener('focusin', e => { if (e.target.classList.contains('picker-input')) pickerLista(e.target.closest('.picker')); });
 $('#modal').addEventListener('focusout', e => {
@@ -2673,7 +2802,7 @@ Pessoas (id | nome):
 ${pes.map(p => `${p.id} | ${p.nome}`).join('\n')}
 Regras:
 - projeto_id: id do projeto citado (pelo número ou por parte do nome; a transcrição pode errar letras). Se não der para identificar com segurança, null.
-- responsaveis: ids das pessoas citadas como quem vai fazer. Nome parecido com o da lista (erro de transcrição) conta. Ninguém citado: lista vazia.
+- responsaveis: no máximo UM id: a pessoa citada como quem vai fazer (se citar mais de uma, a principal). Nome parecido com o da lista (erro de transcrição) conta. Ninguém citado: lista vazia.
 - lembrete: data em que a ação deve ser cobrada/entregue, AAAA-MM-DD, convertendo "amanhã", "sexta", "semana que vem" (segunda seguinte), "dia 5", "fim do mês" a partir de hoje. Sem data dita: null.
 - item: a tarefa, curta, começando com verbo no infinitivo, sem o nome do projeto, da pessoa nem a data (ex.: "Enviar a planilha de custos").
 - descricao: detalhes extras ditos que não couberam no item; senão "".
@@ -2773,7 +2902,7 @@ async function criarPorVoz(texto) {
   }
   if (!r) r = interpretarSimples(texto);
   const projOk = r.projeto_id && db.projetos.some(p => p.id === r.projeto_id) ? r.projeto_id : '';
-  const resp = (r.responsaveis || []).filter(id => pessoa(id));
+  const resp = (r.responsaveis || []).filter(id => pessoa(id)).slice(0, 1);
   const pre = { item: (r.item || texto).trim(), responsaveis: resp, descricao: r.descricao || '', critica: r.critica ? 'sim' : '' };
   if (/^\d{4}-\d{2}-\d{2}$/.test(r.lembrete || '')) pre.lembrete = r.lembrete;
   fecharVoz();
@@ -2982,7 +3111,7 @@ function incluirReuniao(projetoId) {
     if (!it.querySelector('.reu-ok').checked) return;
     if (it.dataset.reu === 'acao') {
       const item = it.querySelector('.reu-titulo').value.trim(); if (!item) return;
-      const resp = [...new Set([...it.querySelectorAll('.reu-resp')].map(s => s.value).filter(Boolean).map(idPessoa))];
+      const resp = [...new Set([...it.querySelectorAll('.reu-resp')].map(s => s.value).filter(Boolean).map(idPessoa))].slice(0, 1);
       const det = it.querySelector('.reu-detalhe').value.trim();
       db.acoes.push({ id: uid(), projetoId, item, status: 'Não Iniciado', responsaveis: resp,
         responsavel: resp.map(id => pessoa(id).nome).join(' / '), lembrete: it.querySelector('.reu-prazo').value,
@@ -3275,7 +3404,8 @@ function formAcao(a, projetoId, pre) {
   abrirForm(nova ? 'Nova ação' : 'Editar ação' + (a.num ? ' #' + a.num : ''), 'acao',
     a || Object.assign({ projetoId: projetoId || '', status: 'Não Iniciado', lembrete: addDias(hoje(), 1) }, pre || {}),
     v => {
-      v.responsaveis = v.responsaveis ? v.responsaveis.split(',').filter(Boolean) : [];
+      v.responsaveis = v.responsaveis ? v.responsaveis.split(',').filter(Boolean).slice(0, 1) : [];
+      try { v.subs = v.subs ? JSON.parse(v.subs) : []; } catch (e) { v.subs = a ? subsDe(a) : []; }
       v.responsavel = v.responsaveis.map(id => (pessoa(id) || {}).nome).filter(Boolean).join(' / ');
       // Ações concluídas antes deste controle ficam sem data, em vez de ganhar a data de hoje ao serem editadas.
       const jaConcluida = a && a.status === 'Concluído';
@@ -3498,7 +3628,8 @@ function pautaTexto(pe) {
   grupos.forEach((lst, pid) => {
     const p = projeto(pid); linhas.push(p ? nomeProj(p) : 'Sem projeto');
     lst.forEach(a => { const d = a.lembrete ? diffDias(a.lembrete) : null;
-      linhas.push(`  • ${a.num ? '#' + a.num + ' ' : ''}${a.item}${a.critica ? ' [CRÍTICA]' : ''} · ${d == null ? 'sem data' : d < 0 ? `venceu em ${fmt(a.lembrete)} (${-d} dia${d === -1 ? '' : 's'})` : d === 0 ? 'vence hoje' : 'prazo ' + fmt(a.lembrete)}`); });
+      linhas.push(`  • ${a.num ? '#' + a.num + ' ' : ''}${a.item}${a.critica ? ' [CRÍTICA]' : ''} · ${d == null ? 'sem data' : d < 0 ? `venceu em ${fmt(a.lembrete)} (${-d} dia${d === -1 ? '' : 's'})` : d === 0 ? 'vence hoje' : 'prazo ' + fmt(a.lembrete)}`);
+      subsDe(a).filter(x => !x.feita).forEach(x => linhas.push(`      ◦ ${x.texto}${x.data ? ' · ' + fmt(x.data) : ''}`)); });
     linhas.push('');
   });
   return linhas.join('\n').trim();
@@ -3785,6 +3916,8 @@ document.addEventListener('click', e => {
     case 'abrir-pessoa': ir('pessoa/' + id); break;
     case 'copiar-pauta': copiarTexto(pautaTexto(pessoa(id))).then(ok => toast(ok ? 'Pauta copiada: cole no Teams, e-mail ou anotações' : 'Não consegui copiar')); break;
     case 'pauta-teams': { const pe = pessoa(id); window.open('https://teams.microsoft.com/l/chat/0/0?users=' + encodeURIComponent(pe.email) + '&message=' + encodeURIComponent(pautaTexto(pe)), '_blank'); break; }
+    case 'subs-tog': subsAbertos.has(id) ? subsAbertos.delete(id) : subsAbertos.add(id); rota(); { const c = subsAbertos.has(id) && document.querySelector(`.sub-rapida[data-id="${id}"]`); if (c && !subsDe(db.acoes.find(x => x.id === id)).length) c.focus(); } break;
+    case 'sub-del': { const a = db.acoes.find(x => x.id === id); if (!a) break; a.subs = subsDe(a).filter(x => x.id !== el.dataset.sid); persistir(); rota(); break; }
     case 'nova-acao-pessoa': formAcao(null, '', { responsaveis: [id] }); break;
     case 'ver-acomp': F.projVis = 'acomp'; F.projStatus = 'ativos'; ir('projetos'); break;
     case 'acompanhei': { const p = projeto(id); if (p) { p.acompanhadoEm = new Date().toISOString(); persistir(); rota(); toast('Acompanhamento registrado: ' + nomeProj(p)); } break; }
@@ -3811,6 +3944,10 @@ document.addEventListener('change', e => {
   }
   const id = el.dataset.id;
   switch (el.dataset.act) {
+    case 'sub-tick': { const a = db.acoes.find(x => x.id === id), sb = a && subsDe(a).find(x => x.id === el.dataset.sid); if (!sb) break;
+      sb.feita = el.checked; sb.feitaEm = sb.feita ? hoje() : ''; persistir(); rota();
+      if (sb.feita && subsDe(a).every(x => x.feita) && a.status !== 'Concluído') toast('Todas as subatividades concluídas. Se terminou, marque a ação como concluída.');
+      break; }
     case 'concluir': {
       const a = byId('acoes', id);
       if (el.checked) { a.statusAnterior = a.status; mudarStatus(a, 'Concluído'); toast(avisoConclusao(a)); }
